@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProctorIQ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-blue': '#2563EB',
+              'brand-blue-light': '#EFF6FF',
+              'brand-gray': '#6B7280',
+              'brand-text': '#111827',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<style>
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes fadeInUpShort {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes badge-pulse {
+    0%, 100% {
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.1) rotate(3deg);
+    }
+  }
+  @keyframes draw-line {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fill-circle {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fade-in-text {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  .chart-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  
+  .chart-point {
+    opacity: 0;
+    transform-origin: 50% 50%;
+  }
+  
+  .is-visible .chart-line {
+    animation: draw-line 1.5s 0.2s ease-out forwards;
+  }
+  
+  .is-visible .chart-point {
+    animation: pop-in 0.4s ease-out forwards;
+  }
+
+  .is-visible .chart-point:nth-of-type(1) { animation-delay: 0.4s; }
+  .is-visible .chart-point:nth-of-type(2) { animation-delay: 0.6s; }
+  .is-visible .chart-point:nth-of-type(3) { animation-delay: 0.8s; }
+  .is-visible .chart-point:nth-of-type(4) { animation-delay: 1.0s; }
+  .is-visible .chart-point:nth-of-type(5) { animation-delay: 1.2s; }
+  .is-visible .chart-point:nth-of-type(6) { animation-delay: 1.4s; }
+  .is-visible .chart-point:nth-of-type(7) { animation-delay: 1.6s; }
+
+  .satisfaction-circle {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+  .satisfaction-text {
+    opacity: 0;
+  }
+
+  .is-visible .satisfaction-circle {
+    animation: fill-circle 1.5s 0.5s ease-out forwards;
+  }
+
+  .is-visible .satisfaction-text {
+    animation: fade-in-text 1s 1s ease-out forwards;
+  }
+
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+  }
+  .animate-fade-in-up-short {
+    animation: fadeInUpShort 0.4s ease-out forwards;
+  }
+  .animate-badge-pulse {
+    animation: badge-pulse 2s ease-in-out infinite;
+    transform-origin: bottom right;
+  }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+  
+  .scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+  }
+  .is-visible .scroll-animate {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+  <body class="bg-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
